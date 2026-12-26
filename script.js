@@ -135,41 +135,24 @@
     });
   }
 
-  // Contact form -> mailto
+  // Contact form -> real submit (FormSubmit) with basic validation
   if (form) {
     form.addEventListener('submit', (e) => {
-      e.preventDefault();
       const name = form.elements['name'].value.trim();
       const email = form.elements['email'].value.trim();
-      const service = form.elements['service'].value;
       const message = form.elements['message'].value.trim();
-
       if (!name || !email || !message) {
+        e.preventDefault();
         showNote('Please fill in your name, email, and project details.', 'error');
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        e.preventDefault();
         showNote('Please enter a valid email address.', 'error');
         return;
       }
-
-      const subject = `Project Inquiry (${service}) - ${name}`;
-      const body = [
-        `Hi H.MISHRA0001,`,
-        ``,
-        `My name: ${name}`,
-        `My email: ${email}`,
-        `Service needed: ${service}`,
-        ``,
-        `Project details:`,
-        message,
-        ``,
-        `Sent from hmishra0001 website contact form.`
-      ].join('\n');
-
-      const mailto = `mailto:hmishra0001officials@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      showNote('Opening your email app...', 'success');
-      window.location.href = mailto;
+      showNote('Sending your inquiry...', 'success');
+      // allow normal form submit to FormSubmit
     });
   }
 
