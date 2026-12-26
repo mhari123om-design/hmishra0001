@@ -167,7 +167,7 @@
         `Sent from hmishra0001 website contact form.`
       ].join('\n');
 
-      const mailto = `mailto:contact.hmishra0001@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailto = `mailto:hmishra0001officials@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       showNote('Opening your email app...', 'success');
       window.location.href = mailto;
     });
