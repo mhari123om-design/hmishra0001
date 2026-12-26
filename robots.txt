@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mhari123om-design.github.io/hmishra0001/sitemap.xml
