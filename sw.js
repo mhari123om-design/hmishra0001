@@ -1,5 +1,5 @@
 /* H.MISHRA0001 - Simple service worker for installable PWA */
-const CACHE_NAME = 'hmishra0001-v3';
+const CACHE_NAME = 'hmishra0001-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './assets/logo.jpeg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
+  './assets/promo.mp4',
   './privacy.html',
   './terms.html',
   './robots.txt',
