@@ -10,7 +10,14 @@
   <meta property="og:description" content="Global creative and AI services — video editing, content creation, UI/UX, AI solutions, and marketing under one roof." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/logo.jpeg" />
+  <meta name="theme-color" content="#2F7D5F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="H.MISHRA0001" />
   <title>H.MISHRA0001 | Creative & AI Services</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -59,7 +66,9 @@
       <div class="hero-actions">
         <a href="#contact" class="btn btn-primary">Start a Project</a>
         <a href="#services" class="btn btn-ghost">Explore Services</a>
+        <button type="button" class="btn btn-ghost" id="installAppBtn">Download App</button>
       </div>
+      <p class="form-note" id="installNote" style="text-align:left;margin-top:-24px;margin-bottom:32px;max-width:640px;">App available: open this site on mobile and tap <strong>Install App</strong> / “Add to Home Screen”.</p>
       <div class="hero-stats">
         <div class="stat">
           <span class="stat-num">01</span>
@@ -270,6 +279,10 @@
           <div class="contact-item">
             <span class="contact-label">YouTube</span>
             <a href="https://www.youtube.com/@H.MISHRA0001" class="contact-value" target="_blank" rel="noopener">@H.MISHRA0001</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Mobile App</span>
+            <a href="./index.html" class="contact-value" id="appDownloadLink">Install H.MISHRA0001 App</a>
           </div>
         </div>
         <p class="contact-note">Available for projects worldwide. Based in India, working globally.</p>

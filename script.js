@@ -86,6 +86,55 @@
     targets.forEach((el) => io.observe(el));
   }
 
+  // PWA install
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('installAppBtn');
+  const installNote = document.getElementById('installNote');
+  const appDownloadLink = document.getElementById('appDownloadLink');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.style.display = 'inline-flex';
+    if (installNote) installNote.textContent = 'App ready: click "Download App" to install H.MISHRA0001 on your device.';
+  });
+
+  async function triggerInstall() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (_) {}
+      deferredPrompt = null;
+      if (installBtn) installBtn.style.display = 'none';
+      return;
+    }
+    // Fallback instructions
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const msg = isIOS
+      ? 'To install: tap Share, then "Add to Home Screen".'
+      : 'To install: open browser menu (?) and tap "Install app" or "Add to Home screen".';
+    if (installNote) { installNote.textContent = msg; installNote.className = 'form-note'; }
+    alert(msg);
+  }
+
+  if (installBtn) installBtn.addEventListener('click', triggerInstall);
+  if (appDownloadLink) {
+    appDownloadLink.addEventListener('click', (e) => {
+      if (deferredPrompt) { e.preventDefault(); triggerInstall(); }
+    });
+  }
+
+  window.addEventListener('appinstalled', () => {
+    if (installNote) { installNote.textContent = 'H.MISHRA0001 app installed successfully.'; installNote.className = 'form-note success'; }
+    if (installBtn) installBtn.style.display = 'none';
+  });
+
+  // Service worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
   // Contact form -> mailto
   if (form) {
     form.addEventListener('submit', (e) => {
