@@ -385,37 +385,51 @@
       <div class="contact-form-wrap">
         <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="06b7b87e-4739-4731-a364-276417cf4a58" />
-          <input type="hidden" name="subject" value="New Inquiry - H.MISHRA0001 Website" />
+          <input type="hidden" name="subject" value="New Client Form Submission - H.MISHRA0001" />
           <input type="hidden" name="from_name" value="H.MISHRA0001 Website" />
           <input type="hidden" name="redirect" value="https://mhari123om-design.github.io/hmishra0001/thanks.html" />
           <div class="form-row">
             <label class="field">
-              <span class="field-label">Your Name</span>
-              <input type="text" name="name" class="field-input" placeholder="Full name" required />
+              <span class="field-label">Full Name</span>
+              <input type="text" name="name" class="field-input" placeholder="Your full name" required />
             </label>
+            <label class="field">
+              <span class="field-label">Phone Number</span>
+              <input type="tel" name="phone" class="field-input" placeholder="+91 XXXXX XXXXX" required />
+            </label>
+          </div>
+          <div class="form-row">
             <label class="field">
               <span class="field-label">Email Address</span>
               <input type="email" name="email" class="field-input" placeholder="you@example.com" required />
             </label>
+            <label class="field">
+              <span class="field-label">Available Time</span>
+              <input type="text" name="available_time" class="field-input" placeholder="e.g. 4 PM - 7 PM IST" required />
+            </label>
           </div>
           <label class="field">
-            <span class="field-label">Service Needed</span>
+            <span class="field-label">Address</span>
+            <input type="text" name="address" class="field-input" placeholder="City, State, Country" required />
+          </label>
+          <label class="field">
+            <span class="field-label">Service / Free Trial</span>
             <select name="service" class="field-input field-select">
-              <option value="Free Sample / Audit">Free Sample / Audit</option>
+              <option value="Free Trial - 1 Video">Book a Free Trial (1 Video)</option>
               <option value="Video Editing">Video Editing & Content Creation</option>
               <option value="AI Ad Generation">AI Ad Generation & Marketing</option>
               <option value="UI/UX Design">UI/UX Design</option>
               <option value="AI & Prompt Engineering">AI & Prompt Engineering</option>
               <option value="Brand & Social Creative">Brand & Social Creative</option>
-              <option value="Other">Other / Multiple Services</option>
+              <option value="Multiple Services">Multiple Services</option>
             </select>
           </label>
           <label class="field">
-            <span class="field-label">Project Details</span>
-            <textarea name="message" class="field-input field-textarea" rows="5" placeholder="Tell us about your project, goals, and timeline..." required></textarea>
+            <span class="field-label">Describe Your Demand</span>
+            <textarea name="message" class="field-input field-textarea" rows="5" placeholder="Tell us what you need, your goal, and any reference..." required></textarea>
           </label>
-          <button type="submit" class="btn btn-primary btn-full">Send Inquiry</button>
-          <p class="form-note" id="formNote">Your inquiry will be sent directly to H.MISHRA0001. You will get a confirmation after submission.</p>
+          <button type="submit" class="btn btn-primary btn-full">Submit Form</button>
+          <p class="form-note" id="formNote">Your details will be sent securely to H.MISHRA0001. We?ll contact you soon.</p>
         </form>
       </div>
     </div>
