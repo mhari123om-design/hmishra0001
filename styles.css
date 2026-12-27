@@ -334,9 +334,18 @@ ul { list-style: none; padding: 0; margin: 0; }
   padding: 112px 0;
 }
 .section-dark {
-  background: var(--bg-soft);
+  background: #F6F8F5;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+}
+.section-about {
+  background: #F2F8E8;
+}
+.section-work {
+  background: #F2F8E8;
+}
+.section-contact {
+  background: #F2F8E8;
 }
 .section-head { margin-bottom: 56px; }
 .section-head-row {
