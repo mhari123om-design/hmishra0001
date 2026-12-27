@@ -2,16 +2,16 @@
    H.MISHRA0001 - Premium Site
    =========================== */
 :root {
-  --bg: #F6F8F5;
+  --bg: #FFFFFF;
   --bg-elev: #FFFFFF;
-  --bg-soft: #EDF3EF;
+  --bg-soft: #F2FBF7;
   --paper: #1E2B26;
   --paper-muted: #52635B;
   --ink: #1E2B26;
   --ink-muted: #5B6A63;
-  --gold: #2F7D5F;
-  --gold-soft: #2F6FB3;
-  --line: rgba(30,43,38,0.12);
+  --gold: #5FAE8A;
+  --gold-soft: #7FC8A9;
+  --line: rgba(46,90,70,0.12);
   --line-dark: rgba(30,43,38,0.10);
   --max: 1240px;
   --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -142,7 +142,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
 }
 .nav.scrolled {
-  background: rgba(246,248,245,0.96);
+  background: rgba(255,255,255,0.96);
   backdrop-filter: saturate(120%) blur(14px);
   -webkit-backdrop-filter: saturate(120%) blur(14px);
   padding: 14px 0;
@@ -333,19 +333,23 @@ ul { list-style: none; padding: 0; margin: 0; }
 .section {
   padding: 112px 0;
 }
+
 .section-dark {
-  background: #F6F8F5;
+  background: #F2FBF7;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
+
 .section-about {
-  background: #F0F2EF;
+  background: #F2FBF7;
 }
+
 .section-work {
-  background: #F0F2EF;
+  background: #F2FBF7;
 }
+
 .section-contact {
-  background: #F0F2EF;
+  background: #F2FBF7;
 }
 .section-head { margin-bottom: 56px; }
 .section-head-row {
@@ -733,7 +737,7 @@ a.contact-value:hover { color: var(--gold); }
    =========================== */
 .footer {
   padding: 64px 0 0;
-  background: #E7EEEA;
+  background: #ECF7F1;
   border-top: 1px solid var(--line);
 }
 .footer-inner {
@@ -834,7 +838,7 @@ a.contact-value:hover { color: var(--gold); }
     top: calc(100% + 10px);
     left: 12px;
     right: 12px;
-    background: rgba(246,248,245,0.98);
+    background: rgba(255,255,255,0.98);
     border: 1px solid var(--line);
     padding: 20px;
     flex-direction: column;
