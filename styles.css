@@ -339,13 +339,13 @@ ul { list-style: none; padding: 0; margin: 0; }
   border-bottom: 1px solid var(--line);
 }
 .section-about {
-  background: #F2F8E8;
+  background: #F0F2EF;
 }
 .section-work {
-  background: #F2F8E8;
+  background: #F0F2EF;
 }
 .section-contact {
-  background: #F2F8E8;
+  background: #F0F2EF;
 }
 .section-head { margin-bottom: 56px; }
 .section-head-row {
