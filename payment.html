@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay H.MISHRA0001 | Secure Payment</title>
+  <meta name="description" content="Make a secure payment to H.MISHRA0001 via UPI QR." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo.jpeg" />
+  <style>
+    .pay-wrap{padding:72px 0;}
+    .pay-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:start;}
+    .pay-card{background:#fff;border:1px solid rgba(46,90,70,0.12);padding:32px;}
+    .pay-qr{width:min(320px,100%);aspect-ratio:1/1;object-fit:contain;background:#F2FBF7;border:1px dashed rgba(46,90,70,0.28);display:block;margin:18px auto;}
+    .pay-qr-note{font-size:13px;color:#5B6A63;text-align:center;line-height:1.7;}
+    .pay-list{margin:16px 0 0;padding-left:18px;color:#4D5D56;line-height:1.9;}
+    .pay-badge{display:inline-block;padding:8px 12px;background:#F2FBF7;border:1px solid rgba(46,90,70,0.12);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#2F7D5F;margin-bottom:16px;}
+    @media(max-width:900px){.pay-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html#home" aria-label="H.MISHRA0001 home">
+        <img src="assets/logo.jpeg" alt="H.MISHRA0001 logo" class="brand-mark" />
+        <span class="brand-name">H.MISHRA0001</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#work" class="nav-link">Work</a>
+        <a href="index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="pay-wrap section-light">
+    <div class="container">
+      <p class="eyebrow"><span class="eyebrow-line"></span>Secure Payment</p>
+      <h1 class="section-title">Pay <em>H.MISHRA0001</em></h1>
+      <p class="section-lead">Scan the QR code to make a payment. After payment, share the screenshot on WhatsApp/email for confirmation.</p>
+
+      <div class="pay-grid" style="margin-top:32px;">
+        <div class="pay-card">
+          <span class="pay-badge">UPI / QR Payment</span>
+          <h2 class="service-title" style="font-size:28px;">Scan & Pay</h2>
+          <p class="service-text" style="max-width:none;">Use any UPI app (Google Pay, PhonePe, Paytm, BHIM etc.) to scan and pay.</p>
+          <!-- Replace assets/payment-qr.png with your real QR image -->
+          <img src="assets/payment-qr.png" alt="H.MISHRA0001 payment QR code" class="pay-qr" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block';" />
+          <div id="qrFallback" class="pay-qr" style="display:none; padding:24px; text-align:center;">
+            <p style="font-weight:600; color:#1E2B26; margin-top:90px;">QR Code Coming Soon</p>
+            <p style="font-size:13px; color:#5B6A63; margin-top:8px;">QR will be updated shortly.</p>
+          </div>
+          <p class="pay-qr-note">QR update: replace <strong>assets/payment-qr.png</strong> with your new QR image (same name).</p>
+        </div>
+
+        <div class="pay-card">
+          <span class="pay-badge">Payment Details</span>
+          <h2 class="service-title" style="font-size:28px;">H.MISHRA0001</h2>
+          <p class="service-text" style="max-width:none;">Creative, Web & AI Services</p>
+          <ul class="pay-list">
+            <li><strong>UPI Name:</strong> H.MISHRA0001 (update as needed)</li>
+            <li><strong>UPI ID:</strong> Will be updated soon</li>
+            <li><strong>After payment:</strong> send screenshot for confirmation</li>
+          </ul>
+          <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="https://wa.me/917050014928?text=Hi%20H.MISHRA0001%2C%20I%20have%20completed%20the%20payment.%20Here%20is%20my%20screenshot." class="btn btn-primary" target="_blank" rel="noopener">Send Payment Screenshot</a>
+            <a href="mailto:hmishra0001officials@gmail.com?subject=Payment%20Confirmation%20-%20H.MISHRA0001" class="btn" style="border-color:rgba(46,90,70,0.2);">Email Confirmation</a>
+          </div>
+          <p class="pay-qr-note" style="text-align:left; margin-top:18px;">Note: For project payments, please confirm amount with H.MISHRA0001 before paying.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>? <span id="year"></span> H.MISHRA0001. All rights reserved.</p>
+      <p><a href="index.html" class="inline-link">Back to Home</a></p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
