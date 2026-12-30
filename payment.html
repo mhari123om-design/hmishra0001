@@ -11,60 +11,62 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="assets/logo.jpeg" />
   <style>
-    .pay-wrap{padding:56px 0;}
+    .pay-page{padding-top:120px; padding-bottom:56px; background:#F2FBF7; min-height:100vh;}
     .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
-    .pay-card{background:#fff;border:1px solid rgba(46,90,70,0.12);padding:28px;}
+    .pay-card{background:#fff;border:1px solid rgba(46,90,70,0.12);padding:28px;border-radius:16px;box-shadow:0 8px 24px rgba(30,43,38,0.04);}
     .pay-brand{width:56px;height:56px;object-fit:cover;border-radius:12px;border:1px solid rgba(46,90,70,0.12);margin-bottom:14px;}
-    .pay-qr-box{width:min(240px,100%);margin:18px auto 10px;}
+    .pay-qr-box{width:min(220px,100%);margin:18px auto 10px;}
     .pay-qr{width:100%;aspect-ratio:1/1;object-fit:contain;background:#F2FBF7;border:1px dashed rgba(46,90,70,0.28);display:block;border-radius:12px;}
     .pay-qr-note{font-size:13px;color:#5B6A63;text-align:center;line-height:1.7;}
     .pay-list{margin:16px 0 0;padding-left:18px;color:#4D5D56;line-height:1.9;}
-    .pay-badge{display:inline-block;padding:8px 12px;background:#F2FBF7;border:1px solid rgba(46,90,70,0.12);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#2F7D5F;margin-bottom:16px;}
+    .pay-badge{display:inline-block;padding:8px 12px;background:#F2FBF7;border:1px solid rgba(46,90,70,0.12);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#2F7D5F;margin-bottom:16px;border-radius:999px;}
+    .pay-actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;}
     @media(max-width:900px){.pay-grid{grid-template-columns:1fr;}.pay-card{padding:22px;}}
-    @media(max-width:480px){.pay-wrap{padding:40px 0;}.pay-qr-box{width:min(210px,100%);}}
+    @media(max-width:480px){.pay-page{padding-top:104px;padding-bottom:40px;}.pay-qr-box{width:min(200px,100%);}}
   </style>
 </head>
 <body>
-  <header class="site-header" id="site-header">
-    <div class="container nav">
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
       <a class="brand" href="index.html#home" aria-label="H.MISHRA0001 home">
-        <img src="assets/logo.jpeg" alt="H.MISHRA0001 logo" class="brand-mark" />
+        <img src="assets/logo.jpeg" alt="H.MISHRA0001 logo" class="brand-logo" />
         <span class="brand-name">H.MISHRA0001</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
         <span></span><span></span>
       </button>
-      <nav class="nav-links" id="navLinks">
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html#about" class="nav-link">About</a>
         <a href="index.html#services" class="nav-link">Services</a>
         <a href="index.html#work" class="nav-link">Work</a>
-        <a href="index.html#contact" class="nav-cta">Contact</a>
+        <a href="payment.html" class="nav-link">Pay</a>
+        <a href="index.html#contact" class="nav-link nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
-  <section class="pay-wrap section-light">
+  <main class="pay-page">
     <div class="container">
       <p class="eyebrow"><span class="eyebrow-line"></span>Secure Payment</p>
       <h1 class="section-title">Pay <em>H.MISHRA0001</em></h1>
-      <p class="section-lead">Scan the QR code to make a payment. After payment, share the screenshot on WhatsApp/email for confirmation.</p>
+      <p class="section-lead">Scan the QR code to make a payment. After payment, share the screenshot for confirmation.</p>
 
       <div class="pay-grid" style="margin-top:32px;">
         <div class="pay-card">
           <span class="pay-badge">UPI / QR Payment</span>
           <img src="assets/logo.jpeg" alt="H.MISHRA0001 logo" class="pay-brand" />
           <h2 class="service-title" style="font-size:28px;">Scan & Pay</h2>
-          <p class="service-text" style="max-width:none;">Use any UPI app (Google Pay, PhonePe, Paytm, BHIM etc.) to scan and pay.</p>
-          <!-- Replace assets/payment-qr.png with your real QR image -->
+          <p class="service-text" style="max-width:none;">Use any UPI app (Google Pay, PhonePe, Paytm, BHIM) to scan and pay.</p>
           <div class="pay-qr-box">
             <img src="assets/payment-qr.png" alt="H.MISHRA0001 payment QR code" class="pay-qr" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='flex';" />
-            <div id="qrFallback" class="pay-qr" style="display:none; min-height:220px; padding:20px; align-items:center; justify-content:center; text-align:center;">
+            <div id="qrFallback" class="pay-qr" style="display:none; min-height:200px; padding:20px; align-items:center; justify-content:center; text-align:center;">
               <div>
                 <p style="font-weight:600; color:#1E2B26; margin:0;">QR Code Coming Soon</p>
                 <p style="font-size:13px; color:#5B6A63; margin-top:8px;">QR will be updated shortly.</p>
               </div>
             </div>
           </div>
-          <p class="pay-qr-note">QR update: replace <strong>assets/payment-qr.png</strong> with your new QR image (same name).</p>
+          <p class="pay-qr-note">To update QR later: replace <strong>assets/payment-qr.png</strong>.</p>
         </div>
 
         <div class="pay-card">
@@ -72,19 +74,19 @@
           <h2 class="service-title" style="font-size:28px;">H.MISHRA0001</h2>
           <p class="service-text" style="max-width:none;">Creative, Web & AI Services</p>
           <ul class="pay-list">
-            <li><strong>UPI Name:</strong> H.MISHRA0001 (update as needed)</li>
+            <li><strong>UPI Name:</strong> H.MISHRA0001</li>
             <li><strong>UPI ID:</strong> Will be updated soon</li>
             <li><strong>After payment:</strong> send screenshot for confirmation</li>
           </ul>
-          <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
-            <a href="https://wa.me/917050014928?text=Hi%20H.MISHRA0001%2C%20I%20have%20completed%20the%20payment.%20Here%20is%20my%20screenshot." class="btn btn-primary" target="_blank" rel="noopener">Send Payment Screenshot</a>
-            <a href="mailto:hmishra0001officials@gmail.com?subject=Payment%20Confirmation%20-%20H.MISHRA0001" class="btn" style="border-color:rgba(46,90,70,0.2);">Email Confirmation</a>
+          <div class="pay-actions">
+            <a href="https://wa.me/917050014928?text=Hi%20H.MISHRA0001%2C%20I%20have%20completed%20the%20payment.%20Here%20is%20my%20screenshot." class="btn btn-primary" target="_blank" rel="noopener">Send Screenshot</a>
+            <a href="mailto:hmishra0001officials@gmail.com?subject=Payment%20Confirmation%20-%20H.MISHRA0001" class="btn btn-ghost">Email Confirmation</a>
           </div>
-          <p class="pay-qr-note" style="text-align:left; margin-top:18px;">Note: For project payments, please confirm amount with H.MISHRA0001 before paying.</p>
+          <p class="pay-qr-note" style="text-align:left; margin-top:18px;">Please confirm amount before paying.</p>
         </div>
       </div>
     </div>
-  </section>
+  </main>
 
   <footer class="footer">
     <div class="container footer-bottom">
