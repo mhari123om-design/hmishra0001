@@ -11,14 +11,17 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="assets/logo.jpeg" />
   <style>
-    .pay-wrap{padding:72px 0;}
-    .pay-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:start;}
-    .pay-card{background:#fff;border:1px solid rgba(46,90,70,0.12);padding:32px;}
-    .pay-qr{width:min(320px,100%);aspect-ratio:1/1;object-fit:contain;background:#F2FBF7;border:1px dashed rgba(46,90,70,0.28);display:block;margin:18px auto;}
+    .pay-wrap{padding:56px 0;}
+    .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
+    .pay-card{background:#fff;border:1px solid rgba(46,90,70,0.12);padding:28px;}
+    .pay-brand{width:56px;height:56px;object-fit:cover;border-radius:12px;border:1px solid rgba(46,90,70,0.12);margin-bottom:14px;}
+    .pay-qr-box{width:min(240px,100%);margin:18px auto 10px;}
+    .pay-qr{width:100%;aspect-ratio:1/1;object-fit:contain;background:#F2FBF7;border:1px dashed rgba(46,90,70,0.28);display:block;border-radius:12px;}
     .pay-qr-note{font-size:13px;color:#5B6A63;text-align:center;line-height:1.7;}
     .pay-list{margin:16px 0 0;padding-left:18px;color:#4D5D56;line-height:1.9;}
     .pay-badge{display:inline-block;padding:8px 12px;background:#F2FBF7;border:1px solid rgba(46,90,70,0.12);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#2F7D5F;margin-bottom:16px;}
-    @media(max-width:900px){.pay-grid{grid-template-columns:1fr;}}
+    @media(max-width:900px){.pay-grid{grid-template-columns:1fr;}.pay-card{padding:22px;}}
+    @media(max-width:480px){.pay-wrap{padding:40px 0;}.pay-qr-box{width:min(210px,100%);}}
   </style>
 </head>
 <body>
@@ -48,13 +51,18 @@
       <div class="pay-grid" style="margin-top:32px;">
         <div class="pay-card">
           <span class="pay-badge">UPI / QR Payment</span>
+          <img src="assets/logo.jpeg" alt="H.MISHRA0001 logo" class="pay-brand" />
           <h2 class="service-title" style="font-size:28px;">Scan & Pay</h2>
           <p class="service-text" style="max-width:none;">Use any UPI app (Google Pay, PhonePe, Paytm, BHIM etc.) to scan and pay.</p>
           <!-- Replace assets/payment-qr.png with your real QR image -->
-          <img src="assets/payment-qr.png" alt="H.MISHRA0001 payment QR code" class="pay-qr" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block';" />
-          <div id="qrFallback" class="pay-qr" style="display:none; padding:24px; text-align:center;">
-            <p style="font-weight:600; color:#1E2B26; margin-top:90px;">QR Code Coming Soon</p>
-            <p style="font-size:13px; color:#5B6A63; margin-top:8px;">QR will be updated shortly.</p>
+          <div class="pay-qr-box">
+            <img src="assets/payment-qr.png" alt="H.MISHRA0001 payment QR code" class="pay-qr" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='flex';" />
+            <div id="qrFallback" class="pay-qr" style="display:none; min-height:220px; padding:20px; align-items:center; justify-content:center; text-align:center;">
+              <div>
+                <p style="font-weight:600; color:#1E2B26; margin:0;">QR Code Coming Soon</p>
+                <p style="font-size:13px; color:#5B6A63; margin-top:8px;">QR will be updated shortly.</p>
+              </div>
+            </div>
           </div>
           <p class="pay-qr-note">QR update: replace <strong>assets/payment-qr.png</strong> with your new QR image (same name).</p>
         </div>
