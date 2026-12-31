@@ -81,7 +81,7 @@
             </label>
           </div>
           <div class="demo-actions">
-            <button class="btn btn-primary" id="startDemoBtn">Start Demo Test</button>
+            <a href="https://hmishra0001-demo-studio.onrender.com" class="btn btn-primary" id="startDemoBtn" target="_blank" rel="noopener">Start Demo Test</a>
             <a href="index.html#contact" class="btn btn-ghost">Confirm Booking</a>
           </div>
           <p style="font-size:12px;color:#6B7A73;margin-top:12px;">Demo view-only hai. 1 minute baad lock ho jayega. Download disabled.</p>
@@ -131,47 +131,7 @@
   </footer>
   <script src="script.js"></script>
   <script>
-    (function(){
-      var startBtn = document.getElementById('startDemoBtn');
-      var timerEl = document.getElementById('demoTimer');
-      var lock = document.getElementById('demoLock');
-      var started = false, done = false, remaining = 60, iv;
-
-      function lockDemo(){
-        done = true;
-        if(iv) clearInterval(iv);
-        lock.style.display = 'flex';
-        timerEl.textContent = '0';
-        if(startBtn){ startBtn.textContent = 'Demo Ended'; startBtn.disabled = true; }
-      }
-
-      function applyDetails(){
-        var name = (document.getElementById('demoName').value || '').trim() || 'Your Business';
-        var type = document.getElementById('demoType').value || 'Business Website';
-        var contact = (document.getElementById('demoContact').value || '').trim();
-        document.getElementById('demoPill').textContent = type;
-        document.getElementById('demoTitle').textContent = name;
-        document.getElementById('demoSub').textContent = 'A modern ' + type.toLowerCase() + ' demo for ' + name + '. Mobile-friendly, clear, and ready for booking.';
-        document.getElementById('demoBox1').textContent = type;
-        document.getElementById('demoBox1t').textContent = 'Show your best services and offers for ' + name + '.';
-        document.getElementById('demoBox3t').textContent = contact ? ('Customers can contact you at ' + contact + '.') : 'Easy contact and booking for customers.';
-      }
-
-      function start(){
-        if(started || done) return;
-        applyDetails();
-        started = true;
-        if(startBtn){ startBtn.textContent = 'Demo Running...'; startBtn.disabled = true; }
-        iv = setInterval(function(){
-          remaining -= 1;
-          if(remaining < 0) remaining = 0;
-          timerEl.textContent = String(remaining);
-          if(remaining <= 0) lockDemo();
-        }, 1000);
-      }
-
-      if(startBtn) startBtn.addEventListener('click', start);
-    })();
+    // Start Demo Test button links directly to live demo server.
   </script>
 </body>
 </html>
