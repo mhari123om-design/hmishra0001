@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Test | H.MISHRA0001</title>
+  <meta name="description" content="Test a website demo for 1 minute and confirm booking with H.MISHRA0001." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo.jpeg" />
+  <style>
+    .demo-page{padding-top:120px;padding-bottom:56px;background:#F2FBF7;min-height:100vh;}
+    .demo-card{background:#fff;border:1px solid rgba(46,90,70,0.12);padding:28px;border-radius:16px;box-shadow:0 8px 24px rgba(30,43,38,0.04);}
+    .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:28px;}
+    .demo-preview{background:#fff;border:1px solid rgba(46,90,70,0.12);border-radius:16px;overflow:hidden;min-height:420px;position:relative;}
+    .demo-topbar{padding:12px 16px;border-bottom:1px solid rgba(46,90,70,0.12);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#FBFDFC;}
+    .demo-timer{background:#1E2B26;color:#fff;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;}
+    .demo-frame{padding:24px;}
+    .demo-site{border:1px solid rgba(46,90,70,0.10);border-radius:12px;overflow:hidden;background:#fff;}
+    .demo-site-hero{padding:28px;background:linear-gradient(180deg,#F2FBF7,#FFFFFF);border-bottom:1px solid rgba(46,90,70,0.10);}
+    .demo-site-hero h3{font-family:'Playfair Display',serif;font-size:34px;line-height:1.1;color:#1E2B26;margin:10px 0;}
+    .demo-site-hero p{color:#52635B;line-height:1.8;margin:0;}
+    .demo-pill{display:inline-block;padding:7px 10px;background:#ECF7F1;color:#2F7D5F;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+    .demo-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;}
+    .demo-box{background:#F7FAF8;border:1px solid rgba(46,90,70,0.10);border-radius:10px;padding:16px;min-height:90px;}
+    .demo-box h4{margin:0 0 6px;color:#1E2B26;font-size:14px;}
+    .demo-box p{margin:0;color:#5B6A63;font-size:12px;line-height:1.7;}
+    .demo-lock{display:none;position:absolute;inset:0;background:rgba(30,43,38,0.72);backdrop-filter:blur(4px);color:#fff;padding:24px;align-items:center;justify-content:center;text-align:center;}
+    .demo-lock-inner{max-width:420px;background:#fff;color:#1E2B26;border-radius:16px;padding:28px;}
+    .demo-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;}
+    @media(max-width:900px){.demo-grid{grid-template-columns:1fr;}.demo-cols{grid-template-columns:1fr;}}
+    @media(max-width:480px){.demo-page{padding-top:104px;padding-bottom:40px;}.demo-card{padding:22px;}.demo-frame{padding:16px;}}
+  </style>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html#home" aria-label="H.MISHRA0001 home">
+        <img src="assets/logo.jpeg" alt="H.MISHRA0001 logo" class="brand-logo" />
+        <span class="brand-name">H.MISHRA0001</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#work" class="nav-link">Work</a>
+        <a href="index.html#contact" class="nav-link nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="demo-page">
+    <div class="container">
+      <p class="eyebrow"><span class="eyebrow-line"></span>Demo Test</p>
+      <h1 class="section-title">Test the demo. <em>Confirm booking.</em></h1>
+      <p class="section-lead">Ye demo sirf dekhne ke liye hai. Download option nahi hai. Demo preview 1 minute ke baad lock ho jayega.</p>
+
+      <div class="demo-grid">
+        <div class="demo-card">
+          <span class="pay-badge" style="display:inline-block;padding:8px 12px;background:#F2FBF7;border:1px solid rgba(46,90,70,0.12);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#2F7D5F;margin-bottom:16px;border-radius:999px;">How it works</span>
+          <h2 class="service-title" style="font-size:28px;">Demo Test Page</h2>
+          <p class="service-text" style="max-width:none;">Yahan aap sample website demo dekh sakte hain. Isse idea milega ki aapki website kaisi ban sakti hai.</p>
+          <ul class="pay-list" style="margin:16px 0 0;padding-left:18px;color:#4D5D56;line-height:1.9;">
+            <li><strong>View only:</strong> ZIP/download nahi milega.</li>
+            <li><strong>Timer:</strong> 1 minute demo preview.</li>
+            <li><strong>Next step:</strong> pasand aaye to booking confirm karein.</li>
+          </ul>
+          <div class="demo-actions">
+            <button class="btn btn-primary" id="startDemoBtn">Start Demo Test</button>
+            <a href="index.html#contact" class="btn btn-ghost">Confirm Booking</a>
+          </div>
+        </div>
+
+        <div class="demo-preview">
+          <div class="demo-topbar">
+            <strong style="color:#1E2B26;font-size:14px;">Sample Website Demo</strong>
+            <div class="demo-timer">Time left: <span id="demoTimer">60</span>s</div>
+          </div>
+          <div class="demo-frame">
+            <div class="demo-site" id="demoSite">
+              <div class="demo-site-hero">
+                <span class="demo-pill">Sample Demo</span>
+                <h3>Your Business Website</h3>
+                <p>Modern design, clear services, WhatsApp/booking button, and mobile-friendly layout.</p>
+              </div>
+              <div class="demo-cols">
+                <div class="demo-box"><h4>Services</h4><p>Show your main services clearly.</p></div>
+                <div class="demo-box"><h4>Trust</h4><p>Reviews, results, and brand credibility.</p></div>
+                <div class="demo-box"><h4>Booking</h4><p>Easy contact and booking for customers.</p></div>
+              </div>
+            </div>
+            <p style="font-size:12px;color:#6B7A73;margin-top:14px;text-align:center;">Demo preview only. No download.</p>
+          </div>
+          <div class="demo-lock" id="demoLock">
+            <div class="demo-lock-inner">
+              <p class="demo-pill" style="margin-bottom:10px;">Demo Locked</p>
+              <h3 style="margin:0 0 10px;font-family:'Playfair Display',serif;font-size:30px;color:#1E2B26;">1 minute over</h3>
+              <p style="margin:0;color:#52635B;line-height:1.8;">Demo preview khatam ho gaya. Booking confirm karne ke liye contact karein.</p>
+              <div class="demo-actions" style="justify-content:center;">
+                <a href="index.html#contact" class="btn btn-primary">Confirm Booking</a>
+                <a href="https://wa.me/917050014928?text=Hi%20H.MISHRA0001%2C%20I%20tested%20the%20demo%20and%20want%20to%20confirm%20booking." class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>? <span id="year"></span> H.MISHRA0001. All rights reserved.</p>
+      <p><a href="index.html" class="inline-link">Back to Home</a></p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      var startBtn = document.getElementById('startDemoBtn');
+      var timerEl = document.getElementById('demoTimer');
+      var lock = document.getElementById('demoLock');
+      var started = false, done = false, remaining = 60, iv;
+      function lockDemo(){
+        done = true;
+        if(iv) clearInterval(iv);
+        lock.style.display = 'flex';
+        timerEl.textContent = '0';
+      }
+      function start(){
+        if(started || done) return;
+        started = true;
+        startBtn.textContent = 'Demo Running...';
+        startBtn.disabled = true;
+        iv = setInterval(function(){
+          remaining -= 1;
+          if(remaining < 0) remaining = 0;
+          timerEl.textContent = String(remaining);
+          if(remaining <= 0) lockDemo();
+        }, 1000);
+      }
+      startBtn.addEventListener('click', start);
+    })();
+  </script>
+</body>
+</html>
