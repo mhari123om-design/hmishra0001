@@ -168,7 +168,7 @@
     document.getElementById('resetBtn').addEventListener('click', async () => {
       const email = document.getElementById('loginEmail').value.trim();
       if(!email){ msg(loginNote,'Password reset ke liye email likho.','error'); return; }
-      try { await sendPasswordResetEmail(auth, email); msg(loginNote,'Password reset email bhej diya gaya. Inbox check karo.','success'); }
+      try { await sendPasswordResetEmail(auth, email); msg(loginNote,'Password reset email bhej diya gaya. Inbox/Spam folder check karo.','success'); }
       catch(e){ msg(loginNote, e.message || 'Reset failed.', 'error'); }
     });
 
