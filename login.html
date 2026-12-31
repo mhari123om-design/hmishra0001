@@ -10,16 +10,16 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="assets/logo.jpeg" />
   <style>
-    .auth-page{padding-top:120px;padding-bottom:56px;background:#F7FAF7;min-height:100vh;}
+    .auth-page{padding-top:120px;padding-bottom:56px;background:#F6F3EE;min-height:100vh;}
     .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:28px;}
-    .auth-card{background:#FFFFFF;border:1px solid rgba(212,175,55,0.22);padding:28px;border-radius:16px;box-shadow:0 8px 24px rgba(30,43,38,0.04);}
-    .auth-card h2{font-family:'Playfair Display',serif;font-size:32px;color:#1E2B26;margin:0 0 8px;}
-    .auth-card p{color:#52635B;line-height:1.8;margin:0 0 16px;}
-    .auth-card label{display:block;font-size:13px;color:#29463A;font-weight:600;margin-bottom:12px;}
-    .auth-card input{width:100%;margin-top:6px;padding:12px 14px;border:1px solid rgba(46,90,70,0.18);border-radius:10px;background:#FFFFFF;font:inherit;}
+    .auth-card{background:#FFFFFF;border:1px solid rgba(212,175,55,0.22);padding:28px;border-radius:0;box-shadow:0 8px 24px rgba(30,43,38,0.04);}
+    .auth-card h2{font-family:'Playfair Display',serif;font-size:32px;color:#1C1917;margin:0 0 8px;}
+    .auth-card p{color:#6E655A;line-height:1.8;margin:0 0 16px;}
+    .auth-card label{display:block;font-size:13px;color:#1C1917;font-weight:600;margin-bottom:12px;}
+    .auth-card input{width:100%;margin-top:6px;padding:12px 14px;border:1px solid rgba(223,216,204,0.9);border-radius:0;background:#FFFFFF;font:inherit;}
     .auth-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;}
-    .auth-note{margin-top:14px;font-size:13px;color:#5B6A63;line-height:1.7;}
-    .auth-note.error{color:#C45B5B;} .auth-note.success{color:#2F7D5F;}
+    .auth-note{margin-top:14px;font-size:13px;color:#6E655A;line-height:1.7;}
+    .auth-note.error{color:#C45B5B;} .auth-note.success{color:#B5945B;}
     @media(max-width:900px){.auth-grid{grid-template-columns:1fr;}}
   </style>
 </head>
@@ -72,9 +72,9 @@
             <button class="btn btn-ghost" id="logoutBtn" type="button" style="display:none;">Logout</button>
           </div>
           <p class="auth-note" id="loginNote">Admin users will see admin access after login.</p>
-          <div id="adminBox" style="display:none;margin-top:16px;padding:16px;border:1px solid rgba(212,175,55,0.22);border-radius:12px;background:#F7FAF9;">
-            <strong style="color:#1E2B26;">Admin Access</strong>
-            <p style="margin:8px 0 0;color:#52635B;font-size:14px;line-height:1.7;">You are logged in as admin. <a class="inline-link" href="admin.html">Open Admin Panel</a></p>
+          <div id="adminBox" style="display:none;margin-top:16px;padding:16px;border:1px solid rgba(212,175,55,0.22);border-radius:0;background:#FAF8F5;">
+            <strong style="color:#1C1917;">Admin Access</strong>
+            <p style="margin:8px 0 0;color:#6E655A;font-size:14px;line-height:1.7;">You are logged in as admin. <a class="inline-link" href="admin.html">Open Admin Panel</a></p>
           </div>
         </div>
       </div>
