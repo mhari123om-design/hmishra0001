@@ -140,9 +140,9 @@
       try {
         msg(regNote,'Creating account...','');
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        await updateProfile(cred.user, { displayName: name });
-        await saveUserProfile(cred.user, name, mobile);
-        await logLogin(cred.user);
+        try { await updateProfile(cred.user, { displayName: name }); } catch(e) {}
+        try { await saveUserProfile(cred.user, name, mobile); } catch(e) { console.warn('profile save failed', e); }
+        try { await logLogin(cred.user); } catch(e) { console.warn('login log failed', e); }
         msg(regNote,'Registration successful. You are logged in.','success');
       } catch (e) {
         msg(regNote, e.message || 'Registration failed.', 'error');
@@ -156,12 +156,14 @@
       try {
         msg(loginNote,'Logging in...','');
         const cred = await signInWithEmailAndPassword(auth, email, pass);
-        await logLogin(cred.user);
-        const role = await checkAdmin(cred.user);
+        try { await saveUserProfile(cred.user, cred.user.displayName || '', ''); } catch(e) { console.warn('profile save failed', e); }
+        try { await logLogin(cred.user); } catch(e) { console.warn('login log failed', e); }
+        let role = 'user';
+        try { role = await checkAdmin(cred.user); } catch(e) { console.warn('role check failed', e); }
         msg(loginNote, role === 'admin' ? 'Admin login successful.' : 'Login successful.', 'success');
         logoutBtn.style.display = 'inline-flex';
       } catch (e) {
-        msg(loginNote, e.message || 'Login failed.', 'error');
+        msg(loginNote, (e.code || '') + ' ' + (e.message || 'Login failed.'), 'error');
       }
     });
 
