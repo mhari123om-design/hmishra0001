@@ -997,10 +997,106 @@ a.contact-value:hover { color: var(--gold); }
 .hero .eyebrow-line { background: rgba(246,250,248,0.7) !important; }
 .hero .hero-title, .hero .hero-lead, .hero .eyebrow { text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
 
-/* Alternate section theme (except About) */
-.section { background: #F7FAF7; }
-.section:nth-of-type(even) { background: #EAF5EF; }
-#about.section, .section-about { background: #FFFFFF !important; }
-.section-dark { background:#EAF5EF !important; color: var(--paper); }
-.section-dark .section-title, .section-dark .section-lead, .section-dark .service-title, .section-dark .process-title, .section-dark p { color: inherit; }
-.section-work { background: inherit; }
+/* ===== Launch visual updates (user requested) ===== */
+
+/* 1) Hero: parrot green, no sliding images */
+.hero-bg, .hero-bg-parrot { background: linear-gradient(135deg, #5CB85C 0%, #7ED957 45%, #4CAF50 100%) !important; }
+.hero-overlay-parrot { background: linear-gradient(180deg, rgba(20,60,35,0.10), rgba(20,60,35,0.18)) !important; }
+.hero-slider, .hero-slide { display: none !important; }
+.hero .hero-title, .hero .hero-title-top, .hero .hero-title-main, .hero .hero-title-main em,
+.hero .hero-sub, .hero .hero-lead, .hero .eyebrow, .hero .hero-label, .hero .stat-num, .hero .stat-label { color: #FFFFFF !important; }
+.hero .hero-sub, .hero .hero-lead, .hero .stat-label, .hero #installNote { color: rgba(255,255,255,0.92) !important; }
+.hero .eyebrow-line { background: rgba(255,255,255,0.8) !important; }
+.hero .hero-title, .hero .hero-lead, .hero .eyebrow, .hero .stat-num, .hero .stat-label { text-shadow: 0 2px 14px rgba(0,0,0,0.18); }
+.hero .btn-ghost { border-color: rgba(255,255,255,0.75) !important; color: #FFFFFF !important; }
+.hero .btn-ghost:hover { background: rgba(255,255,255,0.12) !important; }
+
+/* 2) About: pearl arctic white + full logo visible */
+#about.section, .section-about { background: #F7FAFA !important; }
+.about-image-frame {
+  background: #F7FAFA !important;
+  overflow: visible !important;
+  border: 1px solid rgba(47,125,95,0.15);
+  padding: 18px;
+  aspect-ratio: auto !important;
+}
+.about-image {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 560px;
+  object-fit: contain !important;
+  display: block;
+  background: #F7FAFA;
+  filter: none !important;
+  transform: none !important;
+}
+.about-frame-accent { inset: 10px; }
+
+/* 3 & 4) Service/Solution boxes: alternating off-green/off-white + golden shadow/hover */
+#services .service-card, #solutions .service-card, #work .services-grid .service-card {
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.10) !important;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease !important;
+}
+#services .service-card:nth-child(odd), #solutions .service-card:nth-child(odd), #work .services-grid .service-card:nth-child(odd) {
+  background: #F3F8F4 !important; /* off-white */
+}
+#services .service-card:nth-child(even), #solutions .service-card:nth-child(even), #work .services-grid .service-card:nth-child(even) {
+  background: #EAF5EE !important; /* off-green */
+}
+#services .service-card:hover, #solutions .service-card:hover, #work .services-grid .service-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: 0 18px 40px rgba(212, 175, 55, 0.28), 0 0 0 1px rgba(212,175,55,0.35) !important;
+  border-color: rgba(212, 175, 55, 0.75) !important;
+}
+#services .service-card .service-title, #services .service-card .service-text, #services .service-card .service-num, #services .service-card .service-tag,
+#solutions .service-card .service-title, #solutions .service-card .service-text, #solutions .service-card .service-num, #solutions .service-card .service-tag {
+  color: #1E2B26 !important;
+}
+#services .service-card .service-text, #solutions .service-card .service-text { color: #52635B !important; }
+
+/* Keep Services/Solutions sections readable */
+#services.section-dark { background: #F7FAF7 !important; color: #1E2B26 !important; }
+#services.section-dark .section-title, #services.section-dark .section-lead, #services.section-dark .section-head-note,
+#services.section-dark p, #services.section-dark .eyebrow { color: #1E2B26 !important; }
+#services.section-dark .eyebrow { color: #5FAE8A !important; }
+#services.section-dark .eyebrow-line { background: #5FAE8A !important; }
+#solutions.section-light { background: #FFFFFF !important; }
+
+/* 6) For local & global clients: white background, text visible */
+#clients.section-dark { background: #FFFFFF !important; color: #1E2B26 !important; }
+#clients .section-title, #clients .section-lead, #clients .section-head-note, #clients .process-title, #clients .process-text, #clients p { color: #1E2B26 !important; }
+#clients .process-text, #clients .section-head-note, #clients .section-lead { color: #52635B !important; }
+#clients .eyebrow { color: #5FAE8A !important; }
+#clients .eyebrow-line { background: #5FAE8A !important; }
+#clients .process-step { background: #FBFDFC; border: 1px solid rgba(46,90,70,0.10); }
+
+/* 7) Client registration box: premium golden + white mix */
+#register .contact-form-wrap {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.45) !important;
+  box-shadow: 0 18px 45px rgba(212, 175, 55, 0.12), 0 2px 0 rgba(212,175,55,0.20) inset !important;
+  border-radius: 18px;
+}
+#register .field-input {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+}
+#register .field-input:focus {
+  border-color: rgba(212, 175, 55, 0.85) !important;
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.10) !important;
+}
+#register .btn-primary {
+  box-shadow: 0 10px 24px rgba(212,175,55,0.20);
+}
+
+/* 8) Footer white */
+.footer { background: #FFFFFF !important; color: #1E2B26 !important; border-top: 1px solid rgba(46,90,70,0.10); }
+.footer .footer-name, .footer .footer-head, .footer .footer-tagline, .footer p, .footer a, .footer .footer-link { color: #1E2B26 !important; }
+.footer .footer-tagline, .footer .footer-copy, .footer-bottom p, .footer .footer-link { color: #52635B !important; }
+.footer .footer-link:hover { color: #2F7D5F !important; }
+
+/* General section safety: keep text visible */
+.section-light { background: #F7FAF7; }
+.section-work { background: #F7FAF7; }
+.process-step, .service-card, .work-card { color: #1E2B26; }
