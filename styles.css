@@ -994,3 +994,11 @@ a.contact-value:hover { color: var(--gold); }
 .hero .hero-title, .hero .hero-sub, .hero .eyebrow, .hero .hero-label { color: #F6FAF8; }
 .hero .hero-sub { color: rgba(246,250,248,0.84); }
 .hero .eyebrow-line { background: rgba(246,250,248,0.7); }
+
+/* Alternate section theme (except About) */
+.section { background: #F7FAF7; }
+.section:nth-of-type(even) { background: #EAF5EF; }
+#about.section, .section-about { background: #FFFFFF !important; }
+.section-dark { background:#EAF5EF !important; color: var(--paper); }
+.section-dark .section-title, .section-dark .section-lead, .section-dark .service-title, .section-dark .process-title, .section-dark p { color: inherit; }
+.section-work { background: inherit; }
