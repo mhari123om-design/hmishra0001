@@ -84,7 +84,7 @@
   <script type="module">
     import { firebaseConfig } from './firebase-config.js';
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, sendPasswordResetEmail, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
     import { getFirestore, doc, setDoc, getDoc, addDoc, collection, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
 
     const regNote = document.getElementById('regNote');
@@ -99,6 +99,7 @@
       app = initializeApp(firebaseConfig);
       auth = getAuth(app);
       db = getFirestore(app);
+      await setPersistence(auth, browserLocalPersistence);
     } catch (e) {
       msg(loginNote, 'Firebase config missing/invalid. Add real apiKey and appId in firebase-config.js.', 'error');
       msg(regNote, 'Firebase config missing/invalid. Add real apiKey and appId in firebase-config.js.', 'error');
@@ -187,6 +188,8 @@
       if(user){
         logoutBtn.style.display = 'inline-flex';
         try { await checkAdmin(user); msg(loginNote, 'Logged in as ' + (user.email||'user') + '.', 'success'); } catch(e) {}
+        // Already logged in - go to site
+        setTimeout(()=>{ window.location.href = 'index.html'; }, 500);
       }
     });
   </script>
