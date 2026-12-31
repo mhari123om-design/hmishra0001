@@ -681,7 +681,6 @@
           <a href="https://www.facebook.com/share/19tj2718PD/" class="footer-link" target="_blank" rel="noopener">Facebook</a>
           <a href="https://www.youtube.com/@H.MISHRA0001" class="footer-link" target="_blank" rel="noopener">YouTube</a>
           <a href="mailto:hmishra0001officials@gmail.com" class="footer-link">Email</a>
-          <a href="login.html" class="footer-link">Login / Register</a>
         </div>
         <div class="footer-col">
           <p class="footer-head">Legal</p>
@@ -700,22 +699,6 @@
     <span>WhatsApp</span>
   </a>
 
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-    import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
-    import { firebaseConfig } from './firebase-config.js';
-    try {
-      const app = initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-      await setPersistence(auth, browserLocalPersistence);
-      onAuthStateChanged(auth, (user) => {
-        if (!user) window.location.replace('login.html');
-      });
-    } catch (e) {
-      console.error(e);
-      window.location.replace('login.html');
-    }
-  </script>
   <script src="script.js"></script>
 </body>
 </html>
