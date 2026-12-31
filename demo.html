@@ -128,12 +128,12 @@
         if(iv) clearInterval(iv);
         lock.style.display = 'flex';
         timerEl.textContent = '0';
+        if(startBtn){ startBtn.textContent = 'Demo Ended'; startBtn.disabled = true; }
       }
       function start(){
         if(started || done) return;
         started = true;
-        startBtn.textContent = 'Demo Running...';
-        startBtn.disabled = true;
+        if(startBtn){ startBtn.textContent = 'Demo Running...'; startBtn.disabled = true; }
         iv = setInterval(function(){
           remaining -= 1;
           if(remaining < 0) remaining = 0;
@@ -141,7 +141,9 @@
           if(remaining <= 0) lockDemo();
         }, 1000);
       }
-      startBtn.addEventListener('click', start);
+      if(startBtn) startBtn.addEventListener('click', start);
+      // Auto-start when page opens so user can test immediately
+      start();
     })();
   </script>
 </body>

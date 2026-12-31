@@ -162,3 +162,19 @@
     note.className = 'form-note ' + (type || '');
   }
 })();
+
+
+// Demo embed on main page
+(function(){
+  var btn = document.getElementById('loadDemoBtn');
+  var wrap = document.getElementById('demoEmbedWrap');
+  var frame = document.getElementById('demoEmbedFrame');
+  if(!btn || !wrap || !frame) return;
+  btn.addEventListener('click', function(){
+    if(!frame.src) frame.src = 'demo.html';
+    wrap.style.display = 'block';
+    var t = btn.querySelector('.btn-text');
+    if(t) t.textContent = 'Demo Loaded';
+    wrap.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+})();
