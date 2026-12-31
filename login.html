@@ -66,6 +66,7 @@
           <label>Password<input id="loginPass" type="password" placeholder="Your password" /></label>
           <div class="auth-actions">
             <button class="btn btn-primary" id="loginBtn" type="button">Login</button>
+            <button class="btn btn-ghost" id="resetBtn" type="button">Forgot Password</button>
             <button class="btn btn-ghost" id="logoutBtn" type="button" style="display:none;">Logout</button>
           </div>
           <p class="auth-note" id="loginNote">Admin users will see admin access after login.</p>
@@ -83,7 +84,7 @@
   <script type="module">
     import { firebaseConfig } from './firebase-config.js';
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
     import { getFirestore, doc, setDoc, getDoc, addDoc, collection, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
 
     const regNote = document.getElementById('regNote');
@@ -162,6 +163,13 @@
       } catch (e) {
         msg(loginNote, e.message || 'Login failed.', 'error');
       }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', async () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      if(!email){ msg(loginNote,'Password reset ke liye email likho.','error'); return; }
+      try { await sendPasswordResetEmail(auth, email); msg(loginNote,'Password reset email bhej diya gaya. Inbox check karo.','success'); }
+      catch(e){ msg(loginNote, e.message || 'Reset failed.', 'error'); }
     });
 
     logoutBtn.addEventListener('click', async () => {
