@@ -4,8 +4,8 @@
   const BUILDER = "https://hmishra0001-demo-studio.onrender.com";
   const CONTACT = (location.pathname.endsWith('index.html') || location.pathname === '/' || location.pathname.endsWith('/hmishra0001/')) ? "#contact" : "index.html#contact";
   const PRICES = {
-    project: "$299",
-    store: "$799",
+    project: "$999",
+    store: "$1,999",
     monthly: "$699/month"
   };
 
@@ -104,7 +104,7 @@
     const t = text.toLowerCase();
 
     if(/price|pricing|cost|charge|plan|package/.test(t)){
-      reply(`Our pricing: Project package starts from ${PRICES.project}. E-commerce/App MVP starts from ${PRICES.store}. Monthly support starts from ${PRICES.monthly}. Deployment, hosting, and domain charges are separate when required. For an exact quote, share your requirement.`, [
+      reply(`Our pricing: Business website + domain starts from ${PRICES.project}. Buyer app/e-commerce setup starts from ${PRICES.store}. Monthly support starts from ${PRICES.monthly}. Deployment, hosting, and domain charges are separate when required. For an exact quote, share your requirement.`, [
         {label:'Get free audit', value:'free audit'},
         {label:'Open Builder', value:'open builder'},
         {label:'WhatsApp', value:'open whatsapp'}
