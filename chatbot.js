@@ -106,19 +106,21 @@
     if(/price|pricing|cost|charge|plan|package/.test(t)){
       reply(`Our pricing: Project package starts from ${PRICES.project}. E-commerce/App MVP starts from ${PRICES.store}. Monthly support starts from ${PRICES.monthly}. Deployment, hosting, and domain charges are separate when required. For an exact quote, share your requirement.`, [
         {label:'Get free audit', value:'free audit'},
-        {label:'Open Builder', value:'build demo'},
-        {label:'WhatsApp', value:'human'}
+        {label:'Open Builder', value:'open builder'},
+        {label:'WhatsApp', value:'open whatsapp'}
       ]);
+      const pkg = document.querySelector('#packages');
+      if(pkg) pkg.scrollIntoView({behavior:'smooth', block:'start'});
       return;
     }
 
-    if(/demo|build|website|app|start/.test(t) && !/upgrade|improve/.test(t)){
-      reply("You can start with a free audit/sample. For a quick demo, open the Builder and share your business name, services, city, contact details, and goal. I recommend starting simple: Home, Services, About, Contact.", [
-        {label:'Open Builder', value:'open builder'},
+    if(/open builder/.test(t) || (/demo|build|website|app|start/.test(t) && !/upgrade|improve|type|which/.test(t))){
+      reply("Opening the Builder for you. Share your business name, services, city, contact details, and goal for a better demo.", [
         {label:'Pricing', value:'pricing'},
-        {label:'Talk to human', value:'human'}
+        {label:'WhatsApp', value:'open whatsapp'},
+        {label:'Contact Form', value:'open contact'}
       ]);
-      if(/open builder|build demo/.test(t)) window.open(BUILDER,'_blank','noopener');
+      window.open(BUILDER,'_blank','noopener');
       return;
     }
 
@@ -132,37 +134,40 @@
     }
 
     if(/type|which website|recommend|business|restaurant|gym|salon|clinic|portfolio|store|ecommerce|e-commerce/.test(t)){
-      reply("Tell me your business type and goal (leads, bookings, sales, or portfolio). Common picks: Business website (leads), Booking website (appointments), E-commerce (product sales), Portfolio (personal brand).", [
+      reply("Choose your website type. I?ll guide you to the right next step.", [
         {label:'E-commerce', value:'I need ecommerce website'},
         {label:'Booking site', value:'I need booking website'},
         {label:'Portfolio', value:'I need portfolio website'},
-        {label:'WhatsApp', value:'human'}
+        {label:'WhatsApp', value:'open whatsapp'}
       ]);
       return;
     }
 
     if(/ecommerce|e-commerce|store|sell|product|flipkart/.test(t)){
-      reply(`For selling products online, an E-commerce/App MVP is the right fit. It can include product listing, cart/checkout flow, admin setup, and mobile-friendly PWA. Starting from ${PRICES.store} (custom quote).`, [
+      reply(`For selling products online, an E-commerce/App MVP is the right fit. Starting from ${PRICES.store}. Opening WhatsApp for quick discussion.`, [
+        {label:'Open WhatsApp', value:'open whatsapp'},
         {label:'Open Builder', value:'open builder'},
-        {label:'WhatsApp', value:'human'},
         {label:'Pricing', value:'pricing'}
       ]);
+      window.open(WA + encodeURIComponent('Hi H.MISHRA0001, I need an e-commerce/app MVP to sell products online.'),'_blank','noopener');
       return;
     }
 
     if(/booking|appointment/.test(t)){
-      reply("For bookings, a service website with WhatsApp/call CTA, services, location/map, and inquiry form works best. Starting from " + PRICES.project + ".", [
+      reply("For bookings, a service website is best. Opening Builder now.", [
         {label:'Open Builder', value:'open builder'},
-        {label:'WhatsApp', value:'human'}
+        {label:'WhatsApp', value:'open whatsapp'}
       ]);
+      window.open(BUILDER,'_blank','noopener');
       return;
     }
 
     if(/portfolio|personal brand|creator/.test(t)){
-      reply("For creators/personal brands, a portfolio website with work showcase, services, testimonials, and contact/WhatsApp CTA works best. Starting from " + PRICES.project + ".", [
+      reply("For portfolio/personal brand, a premium portfolio website is best. Opening Builder now.", [
         {label:'Open Builder', value:'open builder'},
-        {label:'WhatsApp', value:'human'}
+        {label:'WhatsApp', value:'open whatsapp'}
       ]);
+      window.open(BUILDER,'_blank','noopener');
       return;
     }
 
