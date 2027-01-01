@@ -4,9 +4,9 @@
   const BUILDER = "https://hmishra0001-demo-studio.onrender.com";
   const CONTACT = (location.pathname.endsWith('index.html') || location.pathname === '/' || location.pathname.endsWith('/hmishra0001/')) ? "#contact" : "index.html#contact";
   const PRICES = {
-    project: "$999",
-    store: "$1,999",
-    monthly: "$699/month"
+    project: "$1,309",
+    store: "$2,619",
+    monthly: "$916/month"
   };
 
   function el(tag, cls, text){

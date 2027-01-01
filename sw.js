@@ -1,5 +1,5 @@
 ﻿/* H.MISHRA0001 - Simple service worker for installable PWA */
-const CACHE_NAME = 'hmishra0001-v61';
+const CACHE_NAME = 'hmishra0001-v62';
 const ASSETS = [
   './',
   './index.html',
@@ -70,6 +70,7 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
 
 
 
